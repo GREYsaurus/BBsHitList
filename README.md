@@ -7,9 +7,18 @@ optional minimap button.
 
 ## Installing
 
-Put the `BBsHitList` folder in your WoW: Forever `Interface\AddOns` folder and restart the
-game. After an update that only changes `.lua` files, `/reload` is enough. New images or
-`.toc` changes need a full restart.
+Install it in one of these ways:
+
+- **CurseForge:** install **BB's Hit List** with the CurseForge app or from its
+  [CurseForge page](https://www.curseforge.com/wow/addons). The project is new and may not
+  show up until CurseForge approves it.
+- **GitHub:** download the zip from the
+  [latest release](https://github.com/GREYsaurus/BBsHitList/releases/latest) and extract it
+  into your WoW: Forever `Interface\AddOns` folder. You should end up with
+  `AddOns\BBsHitList\BBsHitList.toc`.
+
+Then restart the game. After an update that only changes `.lua` files, `/reload` is enough.
+New images or `.toc` changes need a full restart.
 
 ## Minimap button
 
@@ -184,6 +193,25 @@ Its coordinates are approximate (one representative point per rare).
 | `MinimapButton.lua` | The minimap button |
 | `Bindings.xml` | The "Open / close the checklist" key binding |
 | `Media\logo.tga`, `Media\logo_round.tga` | Addon-list / title-bar icon and the round minimap icon |
+| `LICENSE` | The MIT license |
+| `.github\workflows\release.yml`, `.pkgmeta` | Release automation (not included in the addon zip) |
+
+## Releasing a new version
+
+Releases are automated with [BigWigs' packager](https://github.com/BigWigsMods/packager):
+
+1. Change `## Version:` in `BBsHitList.toc` to the new number (e.g. `1.0.2`) and commit it.
+2. Push a matching tag:
+
+   ```
+   git tag -a v1.0.2 -m "Version 1.0.2"
+   git push origin main v1.0.2
+   ```
+
+GitHub Actions then builds the zip with a changelog generated from the commit messages. It
+creates the GitHub release and uploads the same zip to CurseForge (project `1841506`, set by
+`## X-Curse-Project-ID` in the `.toc`). The CurseForge upload uses the repository secret
+`CF_API_KEY`, a CurseForge API token.
 
 ## License
 
