@@ -1,0 +1,5 @@
+<Bindings>
+    <Binding name="BBSHITLIST_TOGGLE" category="BB's Hit List">
+        BBsHitList_Toggle()
+    </Binding>
+</Bindings>

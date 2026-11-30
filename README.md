@@ -1,0 +1,186 @@
+# BB's Hit List
+
+A lightweight checklist of rare mobs for WoW: Forever. Lists rares by zone, tracks which
+ones you've killed (detected automatically or marked by hand), and sets TomTom waypoints.
+It doesn't put pins or markers on the world map or minimap. Its only map element is an
+optional minimap button.
+
+## Installing
+
+Put the `BBsHitList` folder in your WoW: Forever `Interface\AddOns` folder and restart the
+game. After an update that only changes `.lua` files, `/reload` is enough. New images or
+`.toc` changes need a full restart.
+
+## Minimap button
+
+The button shows your picture logo on the minimap edge. Hover it to see your kill count.
+
+- Left-click opens or closes the checklist.
+- Right-click turns **Hide killed** on or off.
+- Drag it to move it around the minimap edge.
+- `/bbhl minimap` hides it or shows it again.
+
+## Playing with a controller
+
+Open the checklist with a controller in any of these ways:
+
+- **Bind a button:** go to **Key Bindings → AddOns → BB's Hit List** and assign a button to
+  **Open / close the checklist**.
+- **Minimap button:** point the soft cursor at it and press A.
+- **Chat:** type `/bbhl`.
+
+When you're using Forever's controller UI, the window turns on controller controls
+automatically. The selected row is highlighted with an accent bar, its tooltip appears
+beside the window, and a button guide shows along the bottom.
+
+| Button | Action |
+|---|---|
+| D-pad up / down | Move the selection (hold to scroll) |
+| D-pad left / right | Collapse / expand the selected zone |
+| LB / RB | Jump to the previous / next zone |
+| A | Zone: collapse or expand. Rare: set a waypoint |
+| X | Mark as killed / unmark |
+| Y | Hide killed on/off |
+| Back (View) | Current zone on/off |
+| B | Close the window (or leave the search box) |
+
+On a PlayStation controller, A = Cross, B = Circle, X = Square, Y = Triangle,
+LB/RB = L1/R1, and Back = Share/Create.
+
+- The sticks keep working while the window is open, so you can still move. Pointing the
+  soft cursor at a row selects it. Pressing A on **Hide killed**, **Current zone** or the
+  **×** clicks that button.
+- **In combat** the window gives your buttons back to your abilities, and the button
+  guide reads "Controller controls are paused during combat". They come back when
+  combat ends. If the game won't release them in time, the window closes instead.
+- Buttons the checklist doesn't use are passed through to the game wherever the client
+  allows it.
+
+## Dependencies (all optional)
+
+- **Questie** + **QuestieDB** (recommended). Rare data is read from them at runtime. Without
+  them you get a smaller built-in list (`Data.lua`) and the window header reads
+  "Questie not found – using built-in list".
+- **TomTom** (recommended). Left-clicking a rare sets a TomTom waypoint. Without TomTom,
+  the click prints the coordinates to chat instead.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/bbhl` or `/hitlist` | Toggle the window (Escape also closes it) |
+| `/bbhl rescan` | Rescan the Questie database |
+| `/bbhl discovered` | List rares you found in-game that aren't in the data, as ready-to-paste Data.lua lines |
+| `/bbhl questsnap` | Save a snapshot of completed quest IDs |
+| `/bbhl questdiff` | Print quest IDs completed since the snapshot |
+| `/bbhl reset` | Reset the window position and size |
+| `/bbhl minimap` | Show or hide the minimap button |
+| `/bbhl help` | Show the command list |
+
+## Using the window
+
+Open it with `/bbhl`, `/hitlist`, the minimap button, or a key binding
+(**Key Bindings → AddOns → BB's Hit List**). Drag the title bar to move it and
+the bottom-right corner to resize it. Escape closes it.
+
+### Layout
+
+- **Header:** the title, your total kills (e.g. `12 / 400 killed`), and a close button.
+- **Toolbar:** a search box, plus the **Hide killed** and **Current zone** toggles.
+  A toggle is highlighted while it's on.
+- **Status line:** where the data came from, e.g. `Questie 12.16.0 / QuestieDB 1.1.7 · 400 rares`,
+  or `Questie not found – using built-in list`.
+- **Columns:** Rare · Level · Type · Coords · Killed.
+
+### Zones
+
+- Rares are grouped by zone. Each zone header shows killed / total for that zone.
+- **The zone you're in is always listed first** and marked "· you are here". The list
+  re-sorts when you change zones. Inside a city or sub-zone, the surrounding zone counts.
+- The other zones are sorted by level, using each zone's lowest-level rare. Rares within a
+  zone are sorted by level.
+- Click a zone header to collapse or expand it. Searching shows every matching zone
+  expanded.
+
+### Rows
+
+- **Coords** shows the first known spawn. Hover the row to see all of them.
+- **Killed** shows the local date and time of your kill. Killed rows are dimmed and get a
+  check mark. A bright check means the kill was detected automatically; a dim check means
+  you marked it by hand.
+- A small dot after a name means the rare was discovered in-game and isn't in the data
+  source.
+- **Left-click** a rare to set a TomTom waypoint. If you're in that rare's zone, it picks
+  the nearest spawn; otherwise it uses the first one.
+- **Right-click** a rare for **Mark as killed (before install)**, **Unmark**, and
+  **Set waypoint**.
+- **Hover** a rare to see its level, type, zone, NPC ID, all known spawns, kill time, and
+  whether the kill was detected or marked by hand.
+
+### Filters
+
+- **Search** matches rare names and zone names.
+- **Hide killed** hides rares you've killed.
+- **Current zone** shows only rares with a spawn on the map you're on.
+
+## Kill detection
+
+Kills are recorded automatically, and each kill prints a short line to chat. There are two
+ways the addon notices a kill:
+
+- **Combat log** (when the client allows addons to read it). A kill counts when you or
+  someone in your party or raid gets the killing blow on a listed rare. It also counts if the
+  rare dies within three minutes of you or your pet damaging it.
+- **Your target** (always on). If you or your pet were on a listed rare's threat list, and
+  it's then seen dead and not tagged by someone else, it counts as your kill. This works
+  through your target, focus and mouseover, so keep the rare targeted while you kill it.
+
+Some WoW: Forever clients don't let addons read the combat log. In that case the addon
+relies on the target method alone. It prints this note once, the first time you log in:
+"Combat log isn't available on this client; kills are detected from your target instead."
+
+If a kill is missed, right-click the rare and choose **Mark as killed (before install)**.
+It works for any kill, not just ones from before you installed the addon.
+
+## How data works
+
+- On first login with Questie, the addon waits for Questie to finish loading
+  (`Questie.API.RegisterOnReady`). Then it scans QuestieDB's NPCs for rank Rare (4) or
+  Rare Elite (2), spreading the work over frames. The result is cached in
+  `BBsHitListDB`. It only rescans when the Questie or QuestieDB version changes, or when
+  you run `/bbhl rescan`.
+- Kills are stored per character in `BBsHitListCharDB`, keyed by NPC ID. They survive
+  switching between Questie data and the built-in list.
+- When you target or mouse over a rare that isn't on the list, it's announced in chat,
+  saved, and added to the checklist as "discovered".
+
+## Adding rares to Data.lua
+
+1. Target the rare in-game (it's auto-discovered), then run `/bbhl discovered`.
+2. Copy the printed line into `Data.lua`, inside `ns.FallbackData = { ... }`:
+
+   ```lua
+   { npcID = 1234, name = "Some Rare", minLevel = 30, maxLevel = 30, classification = "rare", zone = "Duskwood", uiMapID = 1431, spawns = { { 45.2, 61.8 } }, verified = false },
+   ```
+
+   - `classification`: `"rare"` or `"rareelite"`
+   - `spawns`: one or more `{ x, y }` pairs, coordinates 0–100
+   - `verified`: set it to `true` once you've confirmed the details
+3. `/reload`.
+
+The built-in list's NPC IDs, names, levels and ranks were checked against QuestieDB.
+Its coordinates are approximate (one representative point per rare).
+
+## Files
+
+| File | Contents |
+|---|---|
+| `BBsHitList.toc` | Addon metadata, optional dependencies, saved variables |
+| `Core.lua` | Saved variables, kill detection, discovered rares, waypoints, slash commands |
+| `QuestieSource.lua` | The only file that reads Questie / QuestieDB: scanning and caching |
+| `Data.lua` | Built-in fallback rare list |
+| `UI.lua` | The checklist window, rows, tooltips, filters, right-click menu |
+| `Gamepad.lua` | Controller navigation for the checklist window |
+| `MinimapButton.lua` | The minimap button |
+| `Bindings.xml` | The "Open / close the checklist" key binding |
+| `Media\logo.tga`, `Media\logo_round.tga` | Addon-list / title-bar icon and the round minimap icon |
