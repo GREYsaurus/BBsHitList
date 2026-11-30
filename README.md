@@ -184,3 +184,7 @@ Its coordinates are approximate (one representative point per rare).
 | `MinimapButton.lua` | The minimap button |
 | `Bindings.xml` | The "Open / close the checklist" key binding |
 | `Media\logo.tga`, `Media\logo_round.tga` | Addon-list / title-bar icon and the round minimap icon |
+
+## License
+
+MIT. Use it, copy it, share it, change it. See [LICENSE](LICENSE).
