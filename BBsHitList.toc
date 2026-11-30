@@ -4,6 +4,7 @@
 ## Author: BB
 ## Version: 1.0.0
 ## IconTexture: Interface\AddOns\BBsHitList\Media\logo
+## X-Curse-Project-ID: 1841506
 ## OptionalDeps: Questie, QuestieDB, TomTom
 ## SavedVariables: BBsHitListDB
 ## SavedVariablesPerCharacter: BBsHitListCharDB

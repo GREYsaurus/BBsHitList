@@ -1,0 +1,5 @@
+package-as: BBsHitList
+
+ignore:
+  - .github
+  - .pkgmeta
