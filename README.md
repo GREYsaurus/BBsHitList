@@ -39,7 +39,9 @@ New images or `.toc` changes need a full restart.
 - A [GitHub issue](https://github.com/GREYsaurus/BBsHitList/issues) or a CurseForge comment
   works too.
 - The first time you log in with this version, a window announces the Discord once. After
-  that, the link is on the **Discord** button in the title bar and in `/bbhl discord`.
+  that, the link is on the **Discord** button in the title bar and in `/bbhl discord`. If
+  BB's Tour Guide is installed, this window doesn't appear, because BB's Tour Guide already
+  shows one for the same server.
 
 ## Minimap button
 

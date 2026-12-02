@@ -6,7 +6,8 @@
 --
 -- Once per account, a few seconds after a login, the same window opens by itself to announce the
 -- Discord. Closing it in any way (Got it, the ×, Escape) remembers that in BBsHitListDB.discordSeen,
--- so it never comes back. It never opens in combat: it waits for combat to end.
+-- so it never comes back. It never opens in combat: it waits for combat to end. It doesn't open at
+-- all while BB's Tour Guide is loaded, because that addon shows its own popup for the same server.
 
 local _, ns = ...
 
@@ -198,8 +199,17 @@ end
 
 local waiter
 
+-- BB's Tour Guide (folder BBQuest) announces the same Grey's Addons server, so with it loaded the
+-- Hit List stays quiet: one popup for one server is enough. Nothing is marked as seen, so if the
+-- Tour Guide is removed later, the Hit List's popup shows once then.
+local function TourGuideLoaded()
+    local loaded = ns.IsAddOnLoaded and ns.IsAddOnLoaded("BBQuest")
+    return loaded and true or false
+end
+
 local function MaybeAnnounce()
     if not ns.db or ns.db.discordSeen then return end
+    if TourGuideLoaded() then return end
     if InCombatLockdown() then
         waiter = waiter or CreateFrame("Frame")
         waiter:SetScript("OnEvent", function(self)
