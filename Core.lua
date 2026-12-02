@@ -461,6 +461,7 @@ local function Help()
         "/bbhl questdiff — show quest IDs completed since the snapshot",
         "/bbhl reset — reset window position and size",
         "/bbhl minimap — show/hide the minimap button",
+        "/bbhl discord — the link to our Discord: bug reports, ideas, help and release notes",
         "/bbhl help — this help",
     }
     for _, l in ipairs(lines) do DEFAULT_CHAT_FRAME:AddMessage("   " .. l) end
@@ -490,6 +491,8 @@ SlashCmdList.BBSHITLIST = function(msg)
         QuestDiff()
     elseif cmd == "minimap" then
         ns.MinimapButton.Toggle()
+    elseif cmd == "discord" then
+        ns.Discord.Show()
     elseif cmd == "reset" then
         ns.UI:ResetPosition()
         Print("Window position reset.")
@@ -520,6 +523,7 @@ function handlers.PLAYER_LOGIN()
     ns.SetRares(ns.FallbackData, "fallback")
     ns.QuestieSource.Start()
     ns.MinimapButton.Init()
+    ns.Discord.Init()
 
     GetCLEUInfo = CombatLogGetCurrentEventInfo
         or (C_CombatLog and C_CombatLog.GetCurrentEventInfo)

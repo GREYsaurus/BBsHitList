@@ -699,6 +699,10 @@ function UI:Create()
     self.totalText = FS(title, 12, C.muted, "RIGHT")
     self.totalText:SetPoint("RIGHT", close, "LEFT", -4, 0)
 
+    -- Blurple "Discord" button next to the title (Discord.lua): the invite link, ready to copy.
+    local discord = ns.Discord.MakeButton(title, 74, 18)
+    discord:SetPoint("LEFT", titleText, "RIGHT", 10, 0)
+
     -- Toolbar: search + toggles
     local tools = CreateFrame("Frame", nil, f)
     tools:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 8, -6)

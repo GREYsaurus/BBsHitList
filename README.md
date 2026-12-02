@@ -1,5 +1,11 @@
 # BB's Hit List
 
+[![Join our Discord](https://img.shields.io/badge/Discord-Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/2e2tkJx5k5)
+
+**Join our Discord: [discord.gg/2e2tkJx5k5](https://discord.gg/2e2tkJx5k5)** for bug reports,
+ideas, help and release notes. It's the Grey's Addons server, shared with BB's Tour Guide.
+In game: the blurple **Discord** button in the checklist's title bar, or `/bbhl discord`.
+
 A lightweight checklist of rare mobs for WoW: Forever. Lists rares by zone, tracks which
 ones you've killed (detected automatically or marked by hand), and sets TomTom waypoints.
 It doesn't put pins or markers on the world map or minimap. Its only map element is an
@@ -19,6 +25,19 @@ Install it in one of these ways:
 
 Then restart the game. After an update that only changes `.lua` files, `/reload` is enough.
 New images or `.toc` changes need a full restart.
+
+## Bugs, ideas and help
+
+- **Discord:** [discord.gg/2e2tkJx5k5](https://discord.gg/2e2tkJx5k5) is the main place for
+  bug reports (#bug-reports), ideas (#suggestions), questions (#help) and release notes
+  (#announcements). Pick the **BB's Hit List** tag on your post.
+- **Reporting a bug:** name the rare and its zone (hover its row to see the NPC ID), say what
+  went wrong, and whether Questie is installed. For a missing rare, target it, type
+  `/bbhl discovered` and paste the line it prints. Paste any Lua error in full.
+- A [GitHub issue](https://github.com/GREYsaurus/BBsHitList/issues) or a CurseForge comment
+  works too.
+- The first time you log in with this version, a window announces the Discord once. After
+  that, the link is on the **Discord** button in the title bar and in `/bbhl discord`.
 
 ## Minimap button
 
@@ -84,6 +103,7 @@ LB/RB = L1/R1, and Back = Share/Create.
 | `/bbhl questdiff` | Print quest IDs completed since the snapshot |
 | `/bbhl reset` | Reset the window position and size |
 | `/bbhl minimap` | Show or hide the minimap button |
+| `/bbhl discord` | Show the Discord invite link, ready to copy |
 | `/bbhl help` | Show the command list |
 
 ## Using the window
@@ -94,7 +114,7 @@ the bottom-right corner to resize it. Escape closes it.
 
 ### Layout
 
-- **Header:** the title, your total kills (e.g. `12 / 400 killed`), and a close button.
+- **Header:** the title, a blurple **Discord** button, your total kills (e.g. `12 / 400 killed`), and a close button.
 - **Toolbar:** a search box, plus the **Hide killed** and **Current zone** toggles.
   A toggle is highlighted while it's on.
 - **Status line:** where the data came from, e.g. `Questie 12.16.0 / QuestieDB 1.1.7 · 400 rares`,
@@ -191,6 +211,7 @@ Its coordinates are approximate (one representative point per rare).
 | `UI.lua` | The checklist window, rows, tooltips, filters, right-click menu |
 | `Gamepad.lua` | Controller navigation for the checklist window |
 | `MinimapButton.lua` | The minimap button |
+| `Discord.lua` | The Discord button, link window and one-time announcement |
 | `Bindings.xml` | The "Open / close the checklist" key binding |
 | `Media\logo.tga`, `Media\logo_round.tga` | Addon-list / title-bar icon and the round minimap icon |
 | `LICENSE` | The MIT license |

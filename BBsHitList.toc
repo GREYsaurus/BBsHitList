@@ -2,7 +2,7 @@
 ## Title: BB's Hit List
 ## Notes: A lightweight checklist of rare mobs, with kill tracking and TomTom waypoints.
 ## Author: BB
-## Version: 1.0.2
+## Version: 1.0.3
 ## IconTexture: Interface\AddOns\BBsHitList\Media\logo
 ## X-Curse-Project-ID: 1841506
 ## OptionalDeps: Questie, QuestieDB, TomTom
@@ -15,3 +15,4 @@ QuestieSource.lua
 UI.lua
 Gamepad.lua
 MinimapButton.lua
+Discord.lua
