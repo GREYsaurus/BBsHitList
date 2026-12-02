@@ -195,6 +195,8 @@ Its coordinates are approximate (one representative point per rare).
 | `Media\logo.tga`, `Media\logo_round.tga` | Addon-list / title-bar icon and the round minimap icon |
 | `LICENSE` | The MIT license |
 | `.github\workflows\release.yml`, `.pkgmeta` | Release automation (not included in the addon zip) |
+| `.github\workflows\discord.yml`, `tools\discord_release_post.py` | The Discord release announcement (not in the zip) |
+| `discord\` | The announcement webhook's icon (not in the zip) |
 
 ## Releasing a new version
 
@@ -212,6 +214,18 @@ GitHub Actions then builds the zip with a changelog generated from the commit me
 creates the GitHub release and uploads the same zip to CurseForge (project `1841506`, set by
 `## X-Curse-Project-ID` in the `.toc`). The CurseForge upload uses the repository secret
 `CF_API_KEY`, a CurseForge API token.
+
+After that, the release is posted in the Discord's `#announcements` channel, pinging the
+BB's Hit List role. Its "What's new" comes from the tag message, one bullet per `-m`:
+
+```
+git tag -a v1.0.2 -m "Version 1.0.2" -m "- First change" -m "- Second change"
+```
+
+Without a message, it lists the commit subjects instead. The post needs the
+`DISCORD_ANNOUNCE_WEBHOOK` secret and the `DISCORD_ROLE_ID` variable. A webhook can't publish
+to servers that follow the channel, so click **Publish** on the post in Discord. To post a
+release again: **Actions › Announce on Discord › Run workflow**, with its tag.
 
 ## License
 

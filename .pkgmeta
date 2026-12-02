@@ -3,3 +3,5 @@ package-as: BBsHitList
 ignore:
   - .github
   - .pkgmeta
+  - discord
+  - tools

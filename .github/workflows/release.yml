@@ -1,5 +1,7 @@
 # Push a version tag (e.g. v1.0.1) to build the addon zip, create a GitHub release,
 # and upload it to CurseForge. Needs the CF_API_KEY repository secret.
+# Then it announces the release on Discord (discord.yml). That runs as a second job here because a
+# release made by the workflow's own token doesn't start other workflows.
 name: Release
 
 on:
@@ -22,3 +24,10 @@ jobs:
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
           GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+
+  announce:
+    needs: release
+    uses: ./.github/workflows/discord.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets: inherit

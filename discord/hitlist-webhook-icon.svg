@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- BB's Hit List webhook icon: a crosshair with a check mark (a rare found and killed), in the
+       Grey's Addons colours with the Hit List's red ring. Original artwork, MIT like the addon. -->
+  <rect width="512" height="512" fill="#1b2824"/>
+  <circle cx="256" cy="256" r="240" fill="#22312c" stroke="#d9463b" stroke-width="16"/>
+  <circle cx="256" cy="256" r="204" fill="none" stroke="#4a5f57" stroke-width="4" stroke-dasharray="11 13"/>
+  <circle cx="256" cy="256" r="140" fill="none" stroke="#e9e4d6" stroke-width="14"/>
+  <g stroke="#e9e4d6" stroke-width="14" stroke-linecap="round">
+    <line x1="256" y1="66" x2="256" y2="166"/>
+    <line x1="256" y1="346" x2="256" y2="446"/>
+    <line x1="66" y1="256" x2="166" y2="256"/>
+    <line x1="346" y1="256" x2="446" y2="256"/>
+  </g>
+  <polyline points="196,262 240,306 320,208" fill="none" stroke="#1b2824" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="196,262 240,306 320,208" fill="none" stroke="#ffd14d" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
