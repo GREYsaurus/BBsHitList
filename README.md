@@ -1,6 +1,8 @@
 # BB's Hit List
 
 [![Join our Discord](https://img.shields.io/badge/Discord-Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/2e2tkJx5k5)
+[![Get it on CurseForge](https://img.shields.io/badge/CurseForge-BB's%20Hit%20List-F16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/wow/addons/bbs-hit-list)
+[![Latest release](https://img.shields.io/github/v/release/GREYsaurus/BBsHitList?style=for-the-badge&label=Latest)](https://github.com/GREYsaurus/BBsHitList/releases/latest)
 
 **Join our Discord: [discord.gg/2e2tkJx5k5](https://discord.gg/2e2tkJx5k5)** for bug reports,
 ideas, help and release notes. It's the Grey's Addons server, shared with BB's Tour Guide.
@@ -15,9 +17,9 @@ optional minimap button.
 
 Install it in one of these ways:
 
-- **CurseForge:** install **BB's Hit List** with the CurseForge app or from its
-  [CurseForge page](https://www.curseforge.com/wow/addons). The project is new and may not
-  show up until CurseForge approves it.
+- **CurseForge (recommended):** install **BB's Hit List** with the CurseForge app, or
+  download it from its [CurseForge page](https://www.curseforge.com/wow/addons/bbs-hit-list).
+  The app keeps it up to date.
 - **GitHub:** download the zip from the
   [latest release](https://github.com/GREYsaurus/BBsHitList/releases/latest) and extract it
   into your WoW: Forever `Interface\AddOns` folder. You should end up with
@@ -41,7 +43,7 @@ New images or `.toc` changes need a full restart.
 
 ## Minimap button
 
-The button shows your picture logo on the minimap edge. Hover it to see your kill count.
+The button shows the BB's Hit List logo in a red ring on the minimap edge. Hover it to see your kill count.
 
 - Left-click opens or closes the checklist.
 - Right-click turns **Hide killed** on or off.
@@ -76,8 +78,8 @@ On a PlayStation controller, A = Cross, B = Circle, X = Square, Y = Triangle,
 LB/RB = L1/R1, and Back = Share/Create.
 
 - The sticks keep working while the window is open, so you can still move. Pointing the
-  soft cursor at a row selects it. Pressing A on **Hide killed**, **Current zone** or the
-  **×** clicks that button.
+  soft cursor at a row selects it. Pressing A on **Hide killed**, **Current zone**,
+  **Discord** or the **×** clicks that button.
 - **In combat** the window gives your buttons back to your abilities, and the button
   guide reads "Controller controls are paused during combat". They come back when
   combat ends. If the game won't release them in time, the window closes instead.
@@ -223,12 +225,13 @@ Its coordinates are approximate (one representative point per rare).
 
 Releases are automated with [BigWigs' packager](https://github.com/BigWigsMods/packager):
 
-1. Change `## Version:` in `BBsHitList.toc` to the new number (e.g. `1.0.2`) and commit it.
-2. Push a matching tag:
+1. Change `## Version:` in `BBsHitList.toc` to the new number (e.g. `1.0.4`) and commit it.
+2. Make a matching tag whose message holds the release notes, one bullet per `-m`, and push
+   it:
 
    ```
-   git tag -a v1.0.2 -m "Version 1.0.2"
-   git push origin main v1.0.2
+   git tag -a v1.0.4 -m "Version 1.0.4" -m "- First change" -m "- Second change"
+   git push origin main v1.0.4
    ```
 
 GitHub Actions then builds the zip with a changelog generated from the commit messages. It
@@ -236,14 +239,10 @@ creates the GitHub release and uploads the same zip to CurseForge (project `1841
 `## X-Curse-Project-ID` in the `.toc`). The CurseForge upload uses the repository secret
 `CF_API_KEY`, a CurseForge API token.
 
-After that, the release is posted in the Discord's `#announcements` channel, pinging the
-BB's Hit List role. Its "What's new" comes from the tag message, one bullet per `-m`:
-
-```
-git tag -a v1.0.2 -m "Version 1.0.2" -m "- First change" -m "- Second change"
-```
-
-Without a message, it lists the commit subjects instead. The post needs the
+After that, the release is posted in the Discord's `#announcements` channel as
+**BB's Hit List**, with the crosshair icon from `discord\`. It pings the BB's Hit List role,
+and its "What's new" is the tag message's bullets. Without them, it lists the commit
+subjects instead. The post needs the
 `DISCORD_ANNOUNCE_WEBHOOK` secret and the `DISCORD_ROLE_ID` variable. A webhook can't publish
 to servers that follow the channel, so click **Publish** on the post in Discord. To post a
 release again: **Actions › Announce on Discord › Run workflow**, with its tag.
