@@ -1,7 +1,7 @@
 # BB's Hit List
 
 [![Join our Discord](https://img.shields.io/badge/Discord-Join%20our%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/2e2tkJx5k5)
-[![Get it on CurseForge](https://img.shields.io/badge/CurseForge-BB's%20Hit%20List-F16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/wow/addons/bbs-hit-list)
+[![Get it on CurseForge](https://img.shields.io/badge/CurseForge-BB%27s%20Hit%20List-F16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/wow/addons/bbs-hit-list)
 [![Latest release](https://img.shields.io/github/v/release/GREYsaurus/BBsHitList?style=for-the-badge&label=Latest)](https://github.com/GREYsaurus/BBsHitList/releases/latest)
 
 **Join our Discord: [discord.gg/2e2tkJx5k5](https://discord.gg/2e2tkJx5k5)** for bug reports,
