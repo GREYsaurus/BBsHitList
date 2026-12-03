@@ -5,7 +5,8 @@
 [![Latest release](https://img.shields.io/github/v/release/GREYsaurus/BBsHitList?style=for-the-badge&label=Latest)](https://github.com/GREYsaurus/BBsHitList/releases/latest)
 
 **Join our Discord: [discord.gg/2e2tkJx5k5](https://discord.gg/2e2tkJx5k5)** for bug reports,
-ideas, help and release notes. It's the Grey's Addons server, shared with BB's Tour Guide.
+ideas, help and release notes. It's the Grey's Addons server, shared with BB's Tour Guide,
+Buff-o-Matic and Easy Pet Moves.
 In game: the blurple **Discord** button in the checklist's title bar, or `/bbhl discord`.
 
 A lightweight checklist of rare mobs for WoW: Forever. Lists rares by zone, tracks which
